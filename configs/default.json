@@ -1,0 +1,42 @@
+{
+  "description": "Reference operating point and reproducible experiment settings for SemSplit streaming class project.",
+  "codec": {
+    "masks_path": "semsplit_masks.npz",
+    "K": 8,
+    "train_split": "training",
+    "test_split": "test",
+    "arms": ["base-semantic", "base-unranked", "large-semantic", "large-unranked"]
+  },
+  "system": {
+    "N_ref": 8,
+    "N_list": [8],
+    "Tb": 0.125,
+    "d0": 0.0,
+    "a": 0.1,
+    "kappa": 1.0,
+    "Pmax": 0.25,
+    "p_peak": 1.5,
+    "b_ref": 0.05,
+    "r_ref": 0.20,
+    "lambda_ref": 5.0e-5,
+    "lambda_sweep": [1.0e-6, 2.5e-6, 6.0e-6, 1.5e-5, 3.5e-5, 8.0e-5, 2.0e-4, 5.0e-4, 1.2e-3],
+    "burst_length_sweep": [1, 2, 5, 10, 20],
+    "burst_frac_fixed": 0.20,
+    "hardware_levels": [0.0, 0.15, 0.30, 0.45, 0.60, 0.75, 0.90, 1.05, 1.20, 1.35, 1.50]
+  },
+  "simulation": {
+    "val_seeds": [1001, 1002, 1003],
+    "test_seeds": [2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010],
+    "n_frames_val": 30000,
+    "n_frames_test": 50000,
+    "n_multistart": 50,
+    "robustness_channels": [
+      {"name": "Reference GE", "tier": "T2", "bad_atten_db": null},
+      {"name": "GE (-20 dB bad state)", "tier": "T2", "bad_atten_db": 20.0},
+      {"name": "Gauss-Markov (ρ=0.90)", "tier": "T3", "rho": 0.90},
+      {"name": "Shadowing (6 dB)", "tier": "T4", "shadow_sigma_db": 6.0, "shadow_rho": 0.95},
+      {"name": "Pareto burst", "tier": "T5", "pareto_alpha": 2.5}
+    ],
+    "misest_factors": [0.5, 2.0]
+  }
+}

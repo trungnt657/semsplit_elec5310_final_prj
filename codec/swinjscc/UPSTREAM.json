@@ -1,0 +1,20 @@
+{
+  "repository": "https://github.com/semcomm/SwinJSCC",
+  "commit": "a6d0e6da53548976acbe9317839a077ef31f190f",
+  "paper": "https://arxiv.org/abs/2308.09361v2",
+  "upstream_license_file": null,
+  "modifications": [
+    "Package-relative imports only.",
+    "CPU/device portability: replace integer CUDA-only device selectors with tensor.device; derived attention buffers follow existing buffer device.",
+    "Lazy timm initialization helpers permit model tests without torchvision; unused DropPath import removed.",
+    "MS-SSIM modules follow their parent model device rather than constructing on CUDA."
+  ],
+  "original_sha256": {
+    "net/modules.py": "341213cd8f59e983045acd7354ca2d0768da58389fc346ee9516856ecd90e6ce",
+    "net/encoder.py": "dd9379276d6cc2dbdd6ac174b14a72e604e859ed30884367e62f5a1e8bbb37d3",
+    "net/decoder.py": "29260e7252551e445eae245c1714879e7459ca93a3dfeec9119da80136c87822",
+    "net/channel.py": "84572df9fb661d5e10cc0b00dbed1db473eef94bb1822833be06b33443dc74d9",
+    "net/network.py": "215fc46a52809f9db57570bb8a1d1a278c936c30abd2018aa55efb7b0fc73b6a",
+    "loss/distortion.py": "8b02884a542b73db1c3a55faf698368132395aa2344feac0cc1c8083d8836402"
+  }
+}
