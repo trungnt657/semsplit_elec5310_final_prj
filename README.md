@@ -38,8 +38,6 @@ CUDA_VISIBLE_DEVICES='' PYTHONPATH=opt_class_prj/codec:opt_class_prj/codec/brack
   "import torch, codec_v2; m=codec_v2.CodecV2('base', True).eval(); x=torch.rand(1,3,128,128); p=m.encode_wire(x); y=m.decode_wire(p, torch.tensor([[1,0,1,0,0,0,0,0.]])); print(p.shape, y.shape)"
 ```
 
-> **Note on training/scoring the codec from scratch:** The files in [`codec/brackish_v2/`](codec/brackish_v2/) (`cache_v2.py`, `train_v2.py`, `score_p4_v2.py`) are copied verbatim from `experiments/brackish-video/` to preserve source checksums. Full training and exhaustive 256-mask scoring require the BrackishMOT archive (`brackishmot.zip`), `results/link-map/`, V1 parent checkpoints (`results/brackish-baseline-v1/`), and updating `ROOT` in `codec/brackish_v2/common_video.py` (which defaults to `parents[2]`) if run outside the original parent repo layout.
-
 ### Requirements
 
 - **Core (steps 1–2):** Python 3.8+, `numpy`, `scipy`, `matplotlib`, `pillow`, and `gcc`.
